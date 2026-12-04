@@ -5,9 +5,9 @@
 # studio
 
 **SoyaOS Studio** — the control-plane web UI shipped *inside* the main
-`soyaos` binary via `go:embed`.
+`soya` binary via `go:embed`.
 
-> If you are a user, you don't install Studio. You run `soyaos serve` and
+> If you are a user, you don't install Studio. You run `soya start` and
 > open <http://localhost:7474/>. The binary embeds a pre-built copy of
 > the `dist/` folder from this repo.
 
@@ -47,7 +47,7 @@ and the SPA will talk to it directly with no CORS hassle. See
 
 ## 中文 Quickstart
 
-SoyaOS Studio 是 `soyaos serve` 启动时通过 `go:embed` 嵌入的控制台 Web UI。
+SoyaOS Studio 是 `soya start` 启动时通过 `go:embed` 嵌入的控制台 Web UI。
 本地开发：
 
 ```bash

@@ -3,7 +3,7 @@
   "version": "0.1.0-alpha.0",
   "private": true,
   "type": "module",
-  "description": "SoyaOS Studio — control-plane web UI, embedded into the main soyaos binary.",
+  "description": "SoyaOS Studio — control-plane web UI, embedded into the soya executable.",
   "packageManager": "bun@1.3.5",
   "scripts": {
     "dev": "vite",

@@ -3,7 +3,7 @@
 // During `bun run dev` requests go to the Vite dev server (port 5173)
 // which proxies /v1, /control, and /healthz to the SoyaOS gateway on
 // 127.0.0.1:7474 (see vite.config.ts). In production the SPA is
-// served from the same origin as the gateway by `soyaos serve`, so
+// served from the same origin as the gateway by `soya start`, so
 // relative URLs Just Work — no CORS, no host config.
 
 const STORAGE_KEY = "soya.studio.apiKey";
