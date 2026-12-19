@@ -1,6 +1,5 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "tailwindcss" source(none);
+@config "../tailwind.config.mjs";
 
 @layer base {
   html,
@@ -20,17 +19,17 @@
   .card {
     @apply rounded-card border border-soya-line bg-white/70 backdrop-blur-sm shadow-[0_1px_2px_rgba(43,36,25,0.04)];
   }
-  .btn {
+  .btn, .btn-primary, .btn-ghost, .btn-danger {
     @apply inline-flex items-center justify-center gap-2 rounded-btn px-4 py-2 text-sm font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-50;
   }
   .btn-primary {
-    @apply btn bg-soya-accent text-soya-ink hover:bg-[#cc941f];
+    @apply bg-soya-accent text-soya-ink hover:bg-[#cc941f];
   }
   .btn-ghost {
-    @apply btn border border-soya-line bg-white/60 text-soya-ink hover:bg-white;
+    @apply border border-soya-line bg-white/60 text-soya-ink hover:bg-white;
   }
   .btn-danger {
-    @apply btn border border-red-300 bg-red-50 text-red-700 hover:bg-red-100;
+    @apply border border-red-300 bg-red-50 text-red-700 hover:bg-red-100;
   }
   .input {
     @apply w-full rounded-btn border border-soya-line bg-white px-3 py-2 text-sm text-soya-ink placeholder:text-soya-muted/70 focus:border-soya-accent focus:outline-none focus:ring-2 focus:ring-soya-accent/30;

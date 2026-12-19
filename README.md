@@ -14,11 +14,11 @@
 ## Stack
 
 - [Vite](https://vitejs.dev) for builds (no SSR — pure static SPA).
-- [React 18](https://react.dev) with `react-router-dom` v6 (`BrowserRouter`).
+- [React 19](https://react.dev) with `react-router-dom` v7 (`BrowserRouter`).
 - [Tailwind CSS](https://tailwindcss.com) with the SoyaOS warm palette.
 - [react-markdown](https://github.com/remarkjs/react-markdown) +
   [remark-gfm](https://github.com/remarkjs/remark-gfm) for chat bubbles.
-- [Bun](https://bun.sh) for local dev; `npm` works too.
+- [Bun](https://bun.sh) 1.4.5 for install, dev, lint, build and preview. Scripts use `bun --bun` to avoid an implicit Node.js dependency.
 
 ## Pages
 
@@ -33,7 +33,7 @@
 ## Local dev
 
 ```bash
-bun install
+bun install --frozen-lockfile
 bun run dev          # http://localhost:5173
 
 # build for production
@@ -48,11 +48,11 @@ and the SPA will talk to it directly with no CORS hassle. See
 ## 中文 Quickstart
 
 SoyaOS Studio 是 `soya start` 启动时通过 `go:embed` 嵌入的控制台 Web UI。
-本地开发：
+本地开发使用 Bun 1.4.5。
 
 ```bash
-bun install
-bun run dev          # 等价于 npm install && npm run dev
+bun install --frozen-lockfile
+bun run dev
 ```
 
 构建产物在 `dist/`。
@@ -60,7 +60,7 @@ bun run dev          # 等价于 npm install && npm run dev
 ## How this gets shipped
 
 `soyaos/soyaos` ships a pre-built copy of this repo's `dist/` via Go's
-`//go:embed web/dist/*`. Two practical consequences:
+`//go:embed`. Two practical consequences:
 
 1. **`dist/` is committed.** That is the explicit trade-off: a slightly
    bigger git history in exchange for a release-self-contained binary.
@@ -74,19 +74,11 @@ bun run dev          # 等价于 npm install && npm run dev
 
 ## Deploy
 
-The `.github/workflows/sync-to-main.yml` action listens for studio
-GitHub Releases and opens a sync PR against `soyaos/soyaos` that
-bumps `internal/studio/dist/`. The main repo `//go:embed`s that
-directory, so merging the auto-PR is what ships a new Studio bundle.
-
-To enable cross-repo PR creation, set one secret on this repo:
-
-| Secret             | Where it goes                                   | Permissions                                                    |
-| ------------------ | ----------------------------------------------- | -------------------------------------------------------------- |
-| `SOYAOS_REPO_PAT`  | Settings → Secrets and variables → Actions      | `contents: write` + `pull-requests: write` on `soyaos/soyaos`. |
-
-When the secret is absent, the workflow no-ops with a warning — it
-never blocks a studio release.
+Studio validates the release tag and uploads the static bundle. GitHub
+runs checkout, setup-bun and upload-artifact with its managed Node 24.
+The destination workflow in `soyaos/soyaos` rebuilds the tag with Bun
+and opens a PR to update the embedded assets. The Go server needs no
+JavaScript runtime. The protected `/studio` page belongs to Developer Portal.
 
 ## License
 
